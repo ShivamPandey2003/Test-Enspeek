@@ -25,7 +25,7 @@ const SignInForm: React.FC<SignInFormProps> = ({ email, emailError, isPending, o
       setCaptchaResetSignal((value) => value + 1);
       return;
     }
-    onSubmit(captchaToken);
+    onSubmit("");
   };
 
   return (
@@ -56,7 +56,7 @@ const SignInForm: React.FC<SignInFormProps> = ({ email, emailError, isPending, o
         type="submit"
         data-test-id="signin-submit-button"
         className="h-12 w-full rounded-xl bg-gradient-to-r from-login-primary to-login-bg-end text-base font-semibold text-white transition-all duration-300 hover:from-login-primary-hover hover:to-login-primary"
-        disabled={isPending || !captchaToken}
+        disabled={isPending}
       >
         <span className="flex items-center justify-center">
           {isPending ? "Sending OTP..." : "Continue"}

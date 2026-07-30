@@ -1,11 +1,13 @@
 import React from "react";
 import { createPortal } from "react-dom";
 import Button from "../../../ui/Button";
+import { cn } from "../../../../utils";
 
 type TruncatedSuggestionButtonProps = {
   item: string;
   disabled: boolean;
   onClick: () => void;
+  className?:string
 };
 
 const TOOLTIP_VIEWPORT_MARGIN = 8;
@@ -21,6 +23,7 @@ const TruncatedSuggestionButton = ({
   item,
   disabled,
   onClick,
+  className
 }: TruncatedSuggestionButtonProps) => {
   const wrapperRef = React.useRef<HTMLSpanElement>(null);
   const textRef = React.useRef<HTMLSpanElement>(null);
@@ -131,7 +134,10 @@ const TruncatedSuggestionButton = ({
     // button is disabled (disabled buttons swallow mouse events).
     <span
       ref={wrapperRef}
-      className="inline-flex min-w-0 shrink-0"
+      // The wrapper is the flex item.  It must be constrained by its parent;
+      // otherwise an overlong label makes this wrapper grow to its intrinsic
+      // width and the inner `truncate` element never has an overflow to show.
+      className="inline-flex min-w-0 max-w-full shrink-0"
       onMouseEnter={showTooltip}
       onMouseLeave={hideTooltip}
       onFocus={showTooltip}
@@ -142,7 +148,7 @@ const TruncatedSuggestionButton = ({
         variant="chip"
         size="default"
         disabled={disabled}
-        className="h-auto min-w-0 max-w-48 shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-1.5 text-left text-sm font-medium leading-snug text-slate-700 shadow-sm transition-colors hover:border-indigo-200 hover:bg-slate-50 hover:text-indigo-700 active:scale-[0.97]"
+        className={cn("h-auto min-w-0 max-w-full shrink-0 whitespace-nowrap rounded-full border border-slate-200 bg-white px-4 py-1.5 text-left text-sm font-medium leading-snug text-slate-700 shadow-sm transition-colors hover:border-indigo-200 hover:bg-slate-50 hover:text-indigo-700 active:scale-[0.97]", className)}
         onClick={onClick}
       >
         <span ref={textRef} className="block min-w-0 max-w-full truncate">

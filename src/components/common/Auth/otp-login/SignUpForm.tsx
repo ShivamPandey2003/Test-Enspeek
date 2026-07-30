@@ -31,7 +31,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ firstname, lastname, email, err
       setCaptchaResetSignal((value) => value + 1);
       return;
     }
-    onSubmit(captchaToken);
+    onSubmit("");
   };
 
   return (
@@ -96,7 +96,7 @@ const SignUpForm: React.FC<SignUpFormProps> = ({ firstname, lastname, email, err
         type="submit"
         data-test-id="signup-submit-button"
         className="h-12 w-full rounded-xl bg-gradient-to-r from-login-primary to-login-bg-end text-base font-semibold text-white transition-all duration-300 hover:from-login-primary-hover hover:to-login-primary"
-        disabled={isPending || !captchaToken}
+        disabled={isPending}
       >
         <span className="flex items-center justify-center">
           {isPending ? "Processing..." : "Continue"}
