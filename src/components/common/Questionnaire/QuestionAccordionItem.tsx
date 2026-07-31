@@ -151,7 +151,7 @@ const QuestionAccordionItem: React.FC<QuestionAccordionItem> = ({
 
           <div className="ml-auto flex min-w-0 max-w-[46%] items-center justify-end gap-1.5 md:hidden">
             <QuestionTypeBadge type={Data.qType} className="min-w-0 max-w-full" />
-            {isLoaded ? (
+            {!disableActions && isLoaded ? (
               <NewDropdown
                 position="bottom-right"
                 searchable={false}
