@@ -13,6 +13,7 @@ const ProjectListing = lazy(() => import("../components/common/list/project-list
 const CreateProject = lazy(() => import("../components/common/create/create-project"));
 const LoginForm = lazy(() => import("../components/common/Auth/Form/LoginForm"));
 const OtpLoginPage = lazy(() => import("../components/common/Auth/otp-login/OtpLoginPage"));
+const SsoLoginPage = lazy(() => import("../components/common/Auth/sso/SsoLoginPage"));
 const PublishSurvey = lazy(() => import("../components/common/Publish-survey/survey"));
 const QuestionList = lazy(() => import("../components/common/Questionnaire/question-list"));
 const Report_page = lazy(() => import("../pages/Report.page"));
@@ -94,6 +95,18 @@ const Router = createBrowserRouter(
         {
           path: "userlogin",
           element: <LoginForm />,
+        },
+      ],
+    },
+    {
+      // SSO portal sign-in. Not behind ProtectedRoute: it must also work when
+      // someone is already signed in here (it replaces that session).
+      path: "/",
+      element: <Auth_layout />,
+      children: [
+        {
+          path: "sso",
+          element: <SsoLoginPage />,
         },
       ],
     },

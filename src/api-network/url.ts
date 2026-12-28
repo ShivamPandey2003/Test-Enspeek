@@ -57,6 +57,13 @@ const url = {
     mutationKey: "user_verify_otp",
   },
 
+  userSsoLogin: {
+    endpoint: "/uam/sso/login",
+    method: "post",
+    queryKey: "userSsoLogin",
+    mutationKey: "user_sso_login",
+  },
+
   userInfo: {
     endpoint: "/uam/info",
     method: "post",
